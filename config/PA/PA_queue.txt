@@ -1,0 +1,11 @@
+# Remaining counties after v49 (restored 29 Nov 2026 after a workspace reset)
+wayne
+huntingdon
+monroe
+warren
+sullivan
+clinton
+pike
+elk
+forest
+cameron

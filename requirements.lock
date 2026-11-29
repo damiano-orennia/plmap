@@ -1,0 +1,23 @@
+# Exact versions the Nov 2026 runs used (Python 3.13). Install with: pip install -r requirements.lock
+adlfs==2026.8.0
+duckdb==2.0.0
+laspy==2.7.0
+lazrs==0.8.2
+matplotlib==3.11.2
+mercantile==1.2.1
+numpy==2.5.3
+pandas==3.0.5
+pillow==12.3.0
+planetary-computer==1.0.0
+pyarrow==26.0.0
+pyproj==3.8.0
+pyshp==3.1.6
+pystac-client==0.9.1
+pytest==9.1.1
+PyYAML==6.0.3
+rasterio==1.5.2
+requests==2.34.2
+scikit-image==0.26.0
+scikit-learn==1.9.1
+scipy==1.18.1
+shapely==2.2.0

@@ -1,0 +1,9 @@
+work*
+.venv
+**/__pycache__
+.pytest_cache
+*.zip
+*.egg-info
+.ruff_cache
+base/
+backups/

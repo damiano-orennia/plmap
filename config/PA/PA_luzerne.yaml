@@ -1,0 +1,13 @@
+# Luzerne: the AWS bucket lacks the 2018 survey; read it from Microsoft Planetary Computer.
+state: PA
+state_fips: "42"
+counties: all          # the queue / --county picks the counties to run
+workdir: ./work
+tile_selection: all
+lidar:
+  planetary_computer:
+    - {match: "PA_LuzerneCounty_2018"}
+workers: 3
+wire_profile: canopy
+urban_rule: false
+gapfill: {weak_cover: 0.05, weak_contrast: 3.0, weak_min_n: 0}

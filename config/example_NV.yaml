@@ -1,0 +1,18 @@
+# Nevada settings as used for v5 (Nov 2026).
+state: NV
+state_fips: "32"
+counties: [carson_city, storey, washoe, lyon, douglas, clark]
+workdir: ./work
+tile_selection: populated    # tiles with buildings or mapped lines; empty desert skipped
+frontier:
+  enabled: true              # then follow detected lines out of the populated area
+  max_rounds: 5
+  min_new_tiles: 10
+wire_profile: arid           # sparse vegetation
+urban_rule: true             # stricter in tiles with 60+ buildings (Carson City false positives)
+gapfill:
+  weak_cover: 0.1            # stricter than PA: lower values filled across lots/parking in Reno and Las Vegas
+  weak_contrast: 4.0
+  weak_min_n: 6
+extra_lines:                 # optional: score an existing line file against lidar and use confirmed parts as support
+  # - {path: ./data/Nevada_7_counties_power_lines_combined_gapfilled.geojson, source: "Satellite (Perplexity)"}

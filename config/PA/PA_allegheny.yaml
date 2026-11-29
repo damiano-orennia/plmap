@@ -1,0 +1,13 @@
+# Allegheny: urban rule only in the densest blocks (Pittsburgh core).
+state: PA
+state_fips: "42"
+counties: all          # the queue / --county picks the counties to run
+workdir: ./work
+tile_selection: all
+workers: 3
+wire_profile: canopy
+gapfill: {weak_cover: 0.05, weak_contrast: 3.0, weak_min_n: 0}
+mapillary: {enabled: false}   # API too slow for whole counties; cached Mapillary poles (16 counties) are still used as gap evidence
+
+urban_rule: true   # Pittsburgh core: stricter in dense blocks; pole chains dropped there (mostly streetlights)
+urban_min_buildings: 150   # only true urban core (Pittsburgh); 60 demoted half the suburban wire lines

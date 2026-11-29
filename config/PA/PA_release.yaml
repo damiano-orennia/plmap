@@ -1,0 +1,8 @@
+# Pennsylvania release config: PA.yaml plus the v49 release as the base for the 57 counties processed up to 28 Nov 2026.
+# Their per-county work files were lost in a workspace reset on 29 Nov 2026; new counties are processed with PA.yaml
+# (tools/run_queue.sh) and released with this file (docs/RUNBOOK.md section 6b). Paths are relative to where you run.
+extends: PA.yaml
+base:
+  geojson: ./base/PA_v49/PA_power_lines.geojson
+  summary: ./base/PA_v49/PA_summary_by_county.csv
+  checks: ./base/PA_v49/PA_county_checks.csv

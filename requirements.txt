@@ -1,0 +1,22 @@
+# Minimum versions. The exact versions used for the Nov 2026 runs are pinned in requirements.lock.
+numpy>=2.0
+scipy>=1.13
+pandas>=2.2
+pyarrow>=16
+shapely>=2.0
+pyproj>=3.6
+scikit-image>=0.24
+scikit-learn>=1.5
+laspy[lazrs]>=2.5
+pyshp>=2.3
+requests>=2.32
+PyYAML>=6.0
+duckdb>=1.1
+mercantile>=1.2
+adlfs>=2024.7
+planetary-computer>=1.0
+pystac-client>=0.8
+rasterio>=1.4
+pillow>=10
+matplotlib>=3.8      # county coverage maps (checks.py)
+pytest>=8

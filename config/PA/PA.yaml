@@ -1,0 +1,21 @@
+# Pennsylvania settings for every county (Nov 2026). Per-county overrides: PA_<county>.yaml (picked up by tools/run_queue.sh).
+# Releases use PA_release.yaml (this file plus `base:`, the v49 release, see docs/RUNBOOK.md section 6b).
+state: PA
+state_fips: "42"
+counties: all          # the queue / --county picks the counties to run
+workdir: ./work
+tile_selection: all
+workers: 3
+wire_profile: canopy
+urban_rule: false
+gapfill: {weak_cover: 0.05, weak_contrast: 3.0, weak_min_n: 0}
+mapillary: {enabled: false}   # API too slow for whole counties; cached Mapillary poles (16 counties) are still used as gap evidence
+checks:
+  acknowledged:   # counties that fail the county checks (plmap/checks.py) and ship with this note in the README
+    york: "The 2017-19 surveys in the cloud copy cover only the edges of York County (see the lidar tile share), so the interior has no lines. Fix: reprocess with the 2024 survey PA_17County_D24 (233 GB, RUNBOOK section 7)."
+    lycoming: "The 2019 survey returned poles but very few wire points: most lines are pole chains, and short ones are low_review. Fix: PA_17County_D24 covers all of Lycoming."
+    erie: "The 2019 survey (PA_WesternPA_4) returned poles but almost no wire points: most lines are pole chains, mostly low_review. No newer lidar yet; a 2025 Lake Erie shoreline survey is announced."
+    crawford: "Same 2019 survey block as Erie: the northern half has about half the wire returns of the south, so coverage there is mostly short low_review pole chains. Meadville and the south are well covered."
+    greene: "Rural, with few towns: standard km per km2 of land is under 0.4 of the Washington / Fayette median (flagged from v33, when Fayette became its second processed neighbour), but its built-up cells and building coverage pass, so lines reach where people live."
+    juniata: "The 2017 South Central survey (B1) returned poles but very few wire points here: about 96% of lines are pole chains, mostly low_review, so standard km per km2 is far below the neighbours. Main streets in Mifflintown and Mifflin have lines; newer residential streets do not. No newer lidar covers Juniata yet."
+    philadelphia: "Most of Philadelphia's distribution is underground or on building walls, and pole chains are dropped in dense blocks (urban rule, mostly streetlights), so density is far below the suburban neighbours by design."

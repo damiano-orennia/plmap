@@ -1,0 +1,27 @@
+# Starting point for a new state (Pennsylvania values). Every option and its default: plmap/config.py.
+# The exact configs used for the 35 PA counties are in config/PA/.
+state: PA
+state_fips: "42"
+counties: [lackawanna, indiana, westmoreland, allegheny]   # or: all
+workdir: ./work
+tile_selection: all          # every 600 m tile (farmland, industrial, forest included)
+workers: 0                   # 0 = all CPU cores
+wire_profile: canopy         # wooded eastern states
+urban_rule: false
+lidar:
+  datasets: auto             # newest USGS 3DEP survey covering each tile
+  min_year: 2010
+gapfill:
+  weak_cover: 0.05
+  weak_contrast: 3.0
+  weak_min_n: 0
+mapillary:
+  enabled: false             # true needs MAPILLARY_TOKEN in the environment (never in this file); slow for whole counties
+align:                       # final step inside `package` (docs/APPROACH.md §8)
+  enabled: true
+  bridge: true               # road-corridor and straight-line bridges
+  pole_evidence: true        # OSM (+ cached Mapillary) poles as evidence inside gaps
+output:
+  distribution_only: true    # the deliverable holds distribution lines only
+overture:
+  release: 2026-10-21.0      # check https://docs.overturemaps.org for the current release

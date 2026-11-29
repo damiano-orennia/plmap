@@ -1,0 +1,7 @@
+# 5-minute end-to-end check on 36 tiles around Murrysville, PA (Westmoreland County).
+state: PA
+state_fips: "42"
+counties: [westmoreland]
+workdir: ./work_smoke
+limit_bbox_wgs84: [-79.685, 40.452, -79.650, 40.478]
+wire_profile: canopy

@@ -1,0 +1,11 @@
+work/
+work_smoke/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+*.tmp
+.ruff_cache/
+base/
+backups/
+*.egg-info/
